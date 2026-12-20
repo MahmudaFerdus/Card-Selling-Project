@@ -9,6 +9,6 @@ Start here: **[CardSelling/00-Requirements-Index.md](CardSelling/00-Requirements
 - [Reconciliation / Cash Settlement](CardSelling/modules/Reconciliation-Settlement.md)
 - [Generate Virtual Money](CardSelling/modules/Generate-Virtual-Money.md) — ⚠️ outdated, awaiting updated spec
 - [Commission Management](CardSelling/modules/Commission-Management.md)
-- [POS Purchase (Inventory)](CardSelling/modules/POS-Purchase.md) — ⚠️ open merchant-credit bug
+- [POS Purchase (Inventory)](CardSelling/modules/POS-Purchase.md)
 
 > No passwords, PINs, tokens, or API keys are stored in this repo — only role + account-number labels.

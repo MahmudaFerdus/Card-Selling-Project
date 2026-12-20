@@ -74,6 +74,6 @@ Hierarchy (low → high):
 | 2 | Reconciliation / Cash Settlement | Web | ✅ Captured | ✅ Yes | `modules/Reconciliation-Settlement.md` |
 | 3 | Generate Virtual Money | Web | ⚠️ Outdated (logic changed, awaiting new spec) | Yes (old) | `modules/Generate-Virtual-Money.md` |
 | 4 | Commission Management | Web | ✅ Captured | ✅ Yes (all pass) | `modules/Commission-Management.md` |
-| 5 | POS Purchase (Inventory) | App/POS | ✅ Captured | ✅ Yes (⚠️ merchant-credit bug) | `modules/POS-Purchase.md` |
+| 5 | POS Purchase (Inventory) | App/POS | ✅ Captured | ✅ Yes (verified) | `modules/POS-Purchase.md` |
 
 _Add a row here as each new module is stored._
