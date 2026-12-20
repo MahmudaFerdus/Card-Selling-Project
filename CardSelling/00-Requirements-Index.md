@@ -1,0 +1,76 @@
+# CardSelling — Business Requirements Registry
+
+Persistent requirements store for the **CardSelling** admin panel (web) and app, maintained in this Project so it survives across chats and is available to any future session (and your team).
+
+_Last updated: 2026-12-17_
+
+## How this works
+- Stored in the **Project**, not personal memory. Any new chat attached to project "CardSelling(Mahmuda)" can read these docs — so you won't have to re-give requirements.
+- **One doc per module** under `CardSelling/modules/`. This index is the master registry + status tracker.
+- You give me business logic in whatever form is easiest (paste text, upload a doc/sheet, Jira export, screenshots). I normalize each module into the **standard template** below, save it here, and confirm it's stored.
+
+## What I need from you per module
+Give whatever you have; I'll mark anything missing as "Not specified" and only chase what blocks testing.
+1. **Module name + platform** (Web / App / Both)
+2. **Purpose** — what it does
+3. **Roles & permissions** — who can do what
+4. **Flow / hierarchy** — approval chain and statuses
+5. **Business rules** — validations, min/max, uniqueness rules, state transitions
+6. **Key fields & constraints**
+7. **Expected effects** — balance movements, notifications, side effects
+8. **Edge cases / known behaviors**
+9. **Dependencies** on other modules
+
+## Security rule (important)
+This project may be shared with your team, so I will **never store passwords, PINs, tokens, or API keys** in these docs. Accounts are recorded by **role + account number/email label only**. Give secrets in chat at run time, not in docs.
+
+## Standard module template
+```
+# Module: <name>   |   Platform: Web / App / Both
+Status: Requirements captured | Tested | Verified
+Source: <who/where>   |   Last updated: <date>
+
+## 1. Purpose
+## 2. Roles & Permissions
+## 3. Flow / Hierarchy / Statuses
+## 4. Business Rules (validation, limits, uniqueness, state machine)
+## 5. Key Fields & Constraints
+## 6. Expected Effects (balances, notifications, side effects)
+## 7. Endpoints (if known)
+## 8. Edge Cases & Known Behaviors
+## 9. Dependencies
+## 10. Open Questions
+```
+
+## Common: Role hierarchy & test accounts (labels only — no secrets)
+Hierarchy (low → high):
+`Agent → Sales Representative (SR) → Sub Distributor → Distributor → Finance Admin 1 → Finance Admin 2 → Super Admin → System Admin`
+
+| Role | Email | Account No |
+|---|---|---|
+| System Admin | admin@cardselling.com | SADERBA000001 |
+| Super Admin (use this one) | kabbo+1@newroztech.com (apurbo admin) | ADERBA000013 |
+| Finance Admin 1 | mim+2011@newroztech.com (Finance Admin Mahmuda) | ADBAGA000576 |
+| Distributor | mim+2012@newroztech.com | DSBAGA000577 |
+| Sub Distributor | mim+2013@newroztech.com | SDBAGA000578 |
+| Sales Representative | mim+2014@newroztech.com | SRBAGA000579 |
+| Agent | mim+2015@newroztech.com | AGBAGA000580 |
+
+- **Do NOT use `mim+2017@newroztech.com` (ADBAGA000582, Super Admin)** — out of hierarchy, per your instruction.
+- Passwords/PINs are intentionally not stored here.
+- Environment: staging — `https://staging-panel.cardselling.cash` (admin API gateway: `https://staging-apigw-admin.cardselling.cash/api/v1/private/`; POS API gateway: `https://staging-apigw-pos.cardselling.cash/`).
+
+## Shared transaction rules (apply across request/settlement modules)
+- Approver is **auto-set to the requester's direct superior** (read-only).
+- **One pending request per requester per type** (e-money / settlement).
+- Approve and reject require the **approver's 4-digit PIN**; the requester **cancelling their own request needs no PIN**.
+- Requester **cannot approve/reject** their own or others' requests, and **cannot cancel another user's** request → "No pending request found." / 401. A requester **can cancel their own** pending request.
+
+## Registry
+| # | Module | Platform | Requirements | Tested | Doc |
+|---|---|---|---|---|---|
+| 1 | E-Money Request Money | Web | ✅ Captured | ✅ Yes | `modules/E-Money-Request-Money.md` |
+| 2 | Reconciliation / Cash Settlement | Web | ✅ Captured | ✅ Yes | `modules/Reconciliation-Settlement.md` |
+| 3 | Generate Virtual Money | Web | ⚠️ Outdated (logic changed, awaiting new spec) | Yes (old) | `modules/Generate-Virtual-Money.md` |
+
+_Add a row here as each new module is stored._
