@@ -1,11 +1,11 @@
 # CardSelling — Business Requirements Registry
 
-Persistent requirements store for the **CardSelling** admin panel (web) and app, maintained in this Project so it survives across chats and is available to any future session (and your team).
+Persistent requirements store for the **CardSelling** admin panel (web) and app, maintained in this Project so it survives across chats and is available to any future session (and your team). Mirrored to GitHub: **https://github.com/MahmudaFerdus/Card-Selling-Project**
 
-_Last updated: 2026-12-17_
+_Last updated: 2026-12-20_
 
 ## How this works
-- Stored in the **Project**, not personal memory. Any new chat attached to project "CardSelling(Mahmuda)" can read these docs — so you won't have to re-give requirements.
+- Stored in the **Project** (and mirrored to the GitHub repo above), not personal memory. Any new chat attached to project "CardSelling(Mahmuda)" can read these docs — so you won't have to re-give requirements.
 - **One doc per module** under `CardSelling/modules/`. This index is the master registry + status tracker.
 - You give me business logic in whatever form is easiest (paste text, upload a doc/sheet, Jira export, screenshots). I normalize each module into the **standard template** below, save it here, and confirm it's stored.
 
@@ -54,11 +54,12 @@ Hierarchy (low → high):
 | Distributor | mim+2012@newroztech.com | DSBAGA000577 |
 | Sub Distributor | mim+2013@newroztech.com | SDBAGA000578 |
 | Sales Representative | mim+2014@newroztech.com | SRBAGA000579 |
-| Agent | mim+2015@newroztech.com | AGBAGA000580 |
+| Agent | mim+2015@newroztech.com | AGBAGA000580 (state: Baghdad) |
 
+- Merchants: **System Merchant** SMERBA000031 (kabbo+56@newroztech.com) · **Commission Merchant** SMALAA000586 (Mim, mim+4045@newroztech.com).
 - **Do NOT use `mim+2017@newroztech.com` (ADBAGA000582, Super Admin)** — out of hierarchy, per your instruction.
-- Passwords/PINs are intentionally not stored here.
-- Environment: staging — `https://staging-panel.cardselling.cash` (admin API gateway: `https://staging-apigw-admin.cardselling.cash/api/v1/private/`; POS API gateway: `https://staging-apigw-pos.cardselling.cash/`).
+- Passwords/PINs are intentionally not stored here. (Agent PIN handled in chat.)
+- Environments: staging panel `https://staging-panel.cardselling.cash` · admin API `https://staging-apigw-admin.cardselling.cash/api/v1/private/` · POS API `https://staging-apigw-pos.cardselling.cash/`.
 
 ## Shared transaction rules (apply across request/settlement modules)
 - Approver is **auto-set to the requester's direct superior** (read-only).
@@ -72,5 +73,7 @@ Hierarchy (low → high):
 | 1 | E-Money Request Money | Web | ✅ Captured | ✅ Yes | `modules/E-Money-Request-Money.md` |
 | 2 | Reconciliation / Cash Settlement | Web | ✅ Captured | ✅ Yes | `modules/Reconciliation-Settlement.md` |
 | 3 | Generate Virtual Money | Web | ⚠️ Outdated (logic changed, awaiting new spec) | Yes (old) | `modules/Generate-Virtual-Money.md` |
+| 4 | Commission Management | Web | ✅ Captured | ✅ Yes (all pass) | `modules/Commission-Management.md` |
+| 5 | POS Purchase (Inventory) | App/POS | ✅ Captured | ✅ Yes (⚠️ merchant-credit bug) | `modules/POS-Purchase.md` |
 
 _Add a row here as each new module is stored._
