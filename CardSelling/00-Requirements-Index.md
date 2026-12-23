@@ -60,6 +60,7 @@ Hierarchy (low → high):
 - **Do NOT use `mim+2017@newroztech.com` (ADBAGA000582, Super Admin)** — out of hierarchy, per your instruction.
 - Passwords/PINs are intentionally not stored here. (Agent PIN handled in chat.)
 - Environments: staging panel `https://staging-panel.cardselling.cash` · admin API `https://staging-apigw-admin.cardselling.cash/api/v1/private/` · POS API `https://staging-apigw-pos.cardselling.cash/`.
+- **QA balance-verification note:** for POS purchase/commission checks, trust the DB `balance` ledger (`balance_before`/`balance_after` per transaction). The admin `get-all-merchants` `balance` field is non-authoritative (observed out of sync with the ledger).
 
 ## Shared transaction rules (apply across request/settlement modules)
 - Approver is **auto-set to the requester's direct superior** (read-only).
