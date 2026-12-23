@@ -1,6 +1,6 @@
 # Module: Settlement Money (formerly "Reconciliation / Cash Settlement")   |   Platform: Web
 
-Status: Requirements captured; re-test on updated panel in progress
+Status: Requirements captured; re-tested on updated panel (23 Dec 2026) — core flow PASS, rename not applied
 Source: User-authored test cases (CS_V3) + QA verification on staging
 Last updated: 2026-12-23
 
@@ -52,11 +52,20 @@ Settlement Money history should have two tabs, matching the e-money pattern:
 - `transaction/balance-request` (create, type **SETTLEMENT_REQUEST**)
 - `transaction/approve-request` (Idempotency-Key + attributes {requestNo, status, pin}), plus the shared transaction/* list and balance endpoints.
 
-## 8. Edge Cases & Known Issues (from prior round; re-verify this round)
-- BUG-10 Remarks placeholder said 500 but the counter caps at 200 (200 is the correct limit).
-- Reject notification shows raw amount ("250.0000") and a raw ISO timestamp instead of formatted values.
-- Reject has no reason field (approver cannot give a reason; requester cannot see one).
-- (New observations from this round will be appended after testing.)
+## 8. Edge Cases & Known Issues (re-tested 23 Dec 2026)
+Verified PASS (not bugs): core approval works; on approval the approver's cash receivable decreases and payable increases by the amount (4,300→3,800 receivable, 0→500 payable) with spendable e-money unchanged (10,000); amount field is read-only = full cash payable; confirmation copy is correct ("…records cash received from the requester. No e-money moves."); approver PIN required to approve; history has two tabs; timestamps include the time.
+
+Confirmed issues this round (see consolidated bug report, "Settlement Money" tab):
+- STL-01 Module NOT renamed to "Settlement Money" in the UI — menu "Reconciliation Money", submenus "Approve Reconciliation Money" / "Reconciliation Transaction History", breadcrumbs, dashboard "Reconciliation" card and /reconciliation-money URLs all still say "Reconciliation". Only the success toast says "Settlement request approved" (inconsistent).
+- STL-02 (BUG-10) Remarks placeholder says "max 500 characters" but the counter caps at 200.
+- STL-03 Requestor History has no Approver column (can't see who approved/rejected your settlement); Approver History does show a Requester column.
+- STL-04 Approver field read-only but styled as a non-working dropdown (chevron) — same pattern as e-money BUG-06.
+- STL-05 When the settlement amount exceeds the approver's cash receivable, the error shows a raw amount ("Amount is more than the cash still receivable (4300.0000).") and the PIN dialog stays open with empty boxes (mirrors BUG-11 raw format + BUG-14 PIN behaviour).
+- STL-06 PIN dialog has no Cancel/Close button (only Submit) — same as e-money BUG-27.
+
+Business-rule note: a settlement can only be approved up to the approver's cash receivable from that requester; an amount above it is refused ("Amount is more than the cash still receivable"). The settlement amount is DB/payable-driven, so a mismatch between the requester's payable and the approver's receivable (e.g. 250,000 vs 4,300) blocks approval — keep the two ledgers in sync.
+
+Carried from prior round, NOT re-verified this round (SR account login returned "Login Failed" — likely a different password): reject notification raw amount + ISO timestamp; reject has no reason field; no-cash case ("You have no cash to settle"); single-pending rule; requester cancel (no PIN). Re-test once SR credentials / a fresh pending request are available.
 
 ## 9. Dependencies
 - Shares role hierarchy and the cash receivable/payable balances with the E-Money module; settlement must not touch spendable e-money.

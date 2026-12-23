@@ -72,7 +72,7 @@ Hierarchy (low → high):
 | # | Module | Platform | Requirements | Tested | Doc |
 |---|---|---|---|---|---|
 | 1 | E-Money Request Money | Web | ✅ Captured | ✅ Re-tested on updated panel (22 Dec) | `modules/E-Money-Request-Money.md` |
-| 2 | Settlement Money (was "Reconciliation") | Web | ✅ Captured | 🔄 Re-test in progress (23 Dec) | `modules/Settlement-Money.md` |
+| 2 | Settlement Money (was "Reconciliation") | Web | ✅ Captured | ✅ Re-tested 23 Dec (core flow PASS; UI rename not applied; reject/no-cash not re-verified) | `modules/Settlement-Money.md` |
 | 3 | Generate Virtual Money | Web | ⚠️ Outdated (logic changed, awaiting new spec) | Yes (old) | `modules/Generate-Virtual-Money.md` |
 | 4 | Commission Management | Web | ✅ Captured | ✅ Yes (all pass) | `modules/Commission-Management.md` |
 | 5 | POS Purchase (Inventory) | App/POS | ✅ Captured | ✅ Yes (verified) | `modules/POS-Purchase.md` |
