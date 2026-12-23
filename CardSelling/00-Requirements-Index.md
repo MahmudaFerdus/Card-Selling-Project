@@ -2,7 +2,7 @@
 
 Persistent requirements store for the **CardSelling** admin panel (web) and app, maintained in this Project so it survives across chats and is available to any future session (and your team). Mirrored to GitHub: **https://github.com/MahmudaFerdus/Card-Selling-Project**
 
-_Last updated: 2026-12-20_
+_Last updated: 2026-12-23_
 
 ## How this works
 - Stored in the **Project** (and mirrored to the GitHub repo above), not personal memory. Any new chat attached to project "CardSelling(Mahmuda)" can read these docs — so you won't have to re-give requirements.
@@ -70,10 +70,12 @@ Hierarchy (low → high):
 ## Registry
 | # | Module | Platform | Requirements | Tested | Doc |
 |---|---|---|---|---|---|
-| 1 | E-Money Request Money | Web | ✅ Captured | ✅ Yes | `modules/E-Money-Request-Money.md` |
-| 2 | Reconciliation / Cash Settlement | Web | ✅ Captured | ✅ Yes | `modules/Reconciliation-Settlement.md` |
+| 1 | E-Money Request Money | Web | ✅ Captured | ✅ Re-tested on updated panel (22 Dec) | `modules/E-Money-Request-Money.md` |
+| 2 | Settlement Money (was "Reconciliation") | Web | ✅ Captured | 🔄 Re-test in progress (23 Dec) | `modules/Settlement-Money.md` |
 | 3 | Generate Virtual Money | Web | ⚠️ Outdated (logic changed, awaiting new spec) | Yes (old) | `modules/Generate-Virtual-Money.md` |
 | 4 | Commission Management | Web | ✅ Captured | ✅ Yes (all pass) | `modules/Commission-Management.md` |
 | 5 | POS Purchase (Inventory) | App/POS | ✅ Captured | ✅ Yes (verified) | `modules/POS-Purchase.md` |
 
 _Add a row here as each new module is stored._
+
+> **Rename note (23 Dec 2026):** Module 2 "Reconciliation / Cash Settlement" is renamed to **Settlement Money**. The old "Reconciliation" name is retired in docs; the UI (menu + submenu) should use "Settlement Money" too (verify during this round). Doc file moved to `modules/Settlement-Money.md`.
