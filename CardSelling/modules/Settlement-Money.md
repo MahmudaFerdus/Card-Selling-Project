@@ -53,7 +53,7 @@ Settlement Money history should have two tabs, matching the e-money pattern:
 - `transaction/approve-request` (Idempotency-Key + attributes {requestNo, status, pin}), plus the shared transaction/* list and balance endpoints.
 
 ## 8. Edge Cases & Known Issues (re-tested 23 Dec 2026)
-Verified PASS (not bugs): core approval works; on approval the approver's cash receivable decreases and payable increases by the amount (4,300→3,800 receivable, 0→500 payable) with spendable e-money unchanged (10,000); amount field is read-only = full cash payable; confirmation copy is correct ("…records cash received from the requester. No e-money moves."); approver PIN required to approve; history has two tabs; timestamps include the time.
+Verified PASS (not bugs): core approval works; on approval the approver's cash receivable decreases and payable increases by the amount (4,300→3,800 receivable, 0→500 payable) with spendable e-money unchanged (10,000); amount field is read-only = full cash payable; confirmation copy is correct ("…records cash received from the requester. No e-money moves."); approver PIN required to approve **and reject**; **reject moves no cash** (payable/receivable/e-money all unchanged) with a clean "Request rejected" toast; **single-pending enforced** ("You already have a pending settlement request."); **requester cancel needs no PIN** ("…cancelled successfully"); history has two tabs; timestamps include the time.
 
 Confirmed issues this round (see consolidated bug report, "Settlement Money" tab):
 - STL-01 Module NOT renamed to "Settlement Money" in the UI — menu "Reconciliation Money", submenus "Approve Reconciliation Money" / "Reconciliation Transaction History", breadcrumbs, dashboard "Reconciliation" card and /reconciliation-money URLs all still say "Reconciliation". Only the success toast says "Settlement request approved" (inconsistent).
@@ -62,10 +62,13 @@ Confirmed issues this round (see consolidated bug report, "Settlement Money" tab
 - STL-04 Approver field read-only but styled as a non-working dropdown (chevron) — same pattern as e-money BUG-06.
 - STL-05 When the settlement amount exceeds the approver's cash receivable, the error shows a raw amount ("Amount is more than the cash still receivable (4300.0000).") and the PIN dialog stays open with empty boxes (mirrors BUG-11 raw format + BUG-14 PIN behaviour).
 - STL-06 PIN dialog has no Cancel/Close button (only Submit) — same as e-money BUG-27.
+- STL-07 Settlement create notification shows a raw ISO timestamp + raw account code ("Cash on hand request of 500 created at 2026-12-23T11:11:10.976018311 is requested by SDBAGA000578."), shown on the requester's own screen (BUG-25/BUG-28 pattern).
+- STL-08 Create form opens while a settlement is already pending; user only learns after Create (BUG-13 pattern). The single-pending rule itself is correctly enforced.
+- STL-09 Reject has no reason field (approver cannot give a reason; requester cannot see one).
 
 Business-rule note: a settlement can only be approved up to the approver's cash receivable from that requester; an amount above it is refused ("Amount is more than the cash still receivable"). The settlement amount is DB/payable-driven, so a mismatch between the requester's payable and the approver's receivable (e.g. 250,000 vs 4,300) blocks approval — keep the two ledgers in sync.
 
-Carried from prior round, NOT re-verified this round (SR account login returned "Login Failed" — likely a different password): reject notification raw amount + ISO timestamp; reject has no reason field; no-cash case ("You have no cash to settle"); single-pending rule; requester cancel (no PIN). Re-test once SR credentials / a fresh pending request are available.
+NOT verified this round (SR account login returned "Login Failed" — likely a different password): the **SR-side reject notification** format (the approver's reject toast is a clean "Request rejected", so the requester-facing rejection message couldn't be captured from the approver side); and the **no-cash case** ("You have no cash to settle"). Re-test once SR credentials are available, or an account with 0 cash payable.
 
 ## 9. Dependencies
 - Shares role hierarchy and the cash receivable/payable balances with the E-Money module; settlement must not touch spendable e-money.
