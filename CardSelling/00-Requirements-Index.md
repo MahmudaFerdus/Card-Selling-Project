@@ -2,7 +2,7 @@
 
 Persistent requirements store for the **CardSelling** admin panel (web) and app, maintained in this Project so it survives across chats and is available to any future session (and your team). Mirrored to GitHub: **https://github.com/MahmudaFerdus/Card-Selling-Project**
 
-_Last updated: 2026-12-23_
+_Last updated: 2026-12-27_
 
 ## How this works
 - Stored in the **Project** (and mirrored to the GitHub repo above), not personal memory. Any new chat attached to project "CardSelling(Mahmuda)" can read these docs — so you won't have to re-give requirements.
@@ -58,6 +58,7 @@ Hierarchy (low → high):
 
 - Merchants: **System Merchant** SMERBA000031 (kabbo+56@newroztech.com) · **Commission Merchant** SMALAA000586 (Mim, mim+4045@newroztech.com).
 - **Do NOT use `mim+2017@newroztech.com` (ADBAGA000582, Super Admin)** — out of hierarchy, per your instruction.
+- **E-Money Issuance test accounts (27 Dec, reliable):** Super Admin **mim+1010@newroztech.com** (ADALAA000655, "Admin User Mahmuda") · Finance Admin **mim+1020@newroztech.com** (ADALAA000656, "Finance Admin User Mahmuda"). System/fixed cash account **SADERBA000001** (normal debit, cash asset). Note: mim+2011 / mim@ balances were manually edited in DB and are unreliable.
 - Passwords/PINs are intentionally not stored here. (Agent PIN handled in chat.)
 - Environments: staging panel `https://staging-panel.cardselling.cash` · admin API `https://staging-apigw-admin.cardselling.cash/api/v1/private/` · POS API `https://staging-apigw-pos.cardselling.cash/`.
 - **QA balance-verification note:** for POS purchase/commission checks, trust the DB `balance` ledger (`balance_before`/`balance_after` per transaction). The admin `get-all-merchants` `balance` field is non-authoritative (observed out of sync with the ledger).
