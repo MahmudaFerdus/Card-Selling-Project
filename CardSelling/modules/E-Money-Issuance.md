@@ -52,8 +52,9 @@ On approval of an issuance of amount X (FA mim+1020 → SA mim+1010, X = 1,000):
 - ISS-08 Naming inconsistent: breadcrumbs/URLs "Virtual Money", approve title plural "Approve E-money Issuances".
 - ISS-09 Dashboard "Total Transactions" does not count an approved issuance (known dashboard-counter defect).
 
-## 9. Related finding — Finance / Chart of Accounts
-The general ledger (Finance > Chart of Accounts) is **out of balance by 6,496,000 IQD** (total credits 5,006,505,550 vs total debits 5,000,009,550). E-money liabilities exceed the cash backing in SADERBA000001 by 6,493,734; expense heads (cashback/rewards) show 0. The issuance transaction itself posts balanced entries, so this gap pre-exists and is a separate accounting-integrity issue. (High severity.)
+## 9. Related finding — Finance / Chart of Accounts (ROOT CAUSE: manual DB edits — NOT a product bug)
+The general ledger (Finance > Chart of Accounts) is **out of balance by 6,496,000 IQD** (total credits 5,006,505,550 vs total debits 5,000,009,550) — e-money liabilities exceed the cash backing in SADERBA000001.
+**Root cause (confirmed by the tester):** wallet balances were edited **directly in the database** for testing (e.g. an SR bumped 3,500 → 3,500,000 = +3,496,500, plus two agent accounts), which raises the liability/credit side **without** the matching cash/debit entry, so the two totals drift apart. The application's own transactions (e.g. E-money Issuance) post **both** sides and keep the ledger balanced — verified in §6. **Therefore this is a test-data artifact, not an application defect.** To re-balance, add funds through the app (issuance debits cash, credits the wallet) or post a matching balancing entry per manual edit. Keep this in mind: the Chart of Accounts will not balance while test wallets are hand-edited.
 
 ## 10. Dependencies
 - Feeds the Issuance float (2160) that is then distributed via the wallet modules; shares the system account with all cash-backed e-money.
