@@ -2,7 +2,7 @@
 
 Persistent requirements store for the **CardSelling** admin panel (web) and app, maintained in this Project so it survives across chats and is available to any future session (and your team). Mirrored to GitHub: **https://github.com/MahmudaFerdus/Card-Selling-Project**
 
-_Last updated: 2026-12-27_
+_Last updated: 2026-12-30_
 
 ## How this works
 - Stored in the **Project** (and mirrored to the GitHub repo above), not personal memory. Any new chat attached to project "CardSelling(Mahmuda)" can read these docs — so you won't have to re-give requirements.
@@ -59,6 +59,8 @@ Hierarchy (low → high):
 - Merchants: **System Merchant** SMERBA000031 (kabbo+56@newroztech.com) · **Commission Merchant** SMALAA000586 (Mim, mim+4045@newroztech.com).
 - **Do NOT use `mim+2017@newroztech.com` (ADBAGA000582, Super Admin)** — out of hierarchy, per your instruction.
 - **E-Money Issuance test accounts (27 Dec, reliable):** Super Admin **mim+1010@newroztech.com** (ADALAA000655, "Admin User Mahmuda") · Finance Admin **mim+1020@newroztech.com** (ADALAA000656, "Finance Admin User Mahmuda"). System/fixed cash account **SADERBA000001** (normal debit, cash asset). Note: mim+2011 / mim@ balances were manually edited in DB and are unreliable.
+- **User Management test accounts (30 Dec, reliable):** Onboarding Admin **mim+1050@newroztech.com** (ADALAA000667) · Finance Admin **mim+1060@newroztech.com** (ADALAA000668, "Ferdus Finance Admin") · Distributor **mim+1070@newroztech.com** (DSALAA000677, "Ferdus Distributor") · Sub Distributor **mim+1025@newroztech.com** (SDALAA000681) · Sub Distributor **mim+1026@newroztech.com** (SDALAA000682) · Sales Representative **mim+1027@newroztech.com** (SRALAA000683, App only). New QA users use email format `mim+<random>@newroztech.com`.
+- **Account lockout:** 3 wrong PIN/password attempts block the account — do NOT trigger during QA.
 - Passwords/PINs are intentionally not stored here. (Agent PIN handled in chat.)
 - Environments: staging panel `https://staging-panel.cardselling.cash` · admin API `https://staging-apigw-admin.cardselling.cash/api/v1/private/` · POS API `https://staging-apigw-pos.cardselling.cash/`.
 - **QA balance-verification note:** for POS purchase/commission checks, trust the DB `balance` ledger (`balance_before`/`balance_after` per transaction). The admin `get-all-merchants` `balance` field is non-authoritative (observed out of sync with the ledger).
@@ -78,6 +80,7 @@ Hierarchy (low → high):
 | 4 | Commission Management | Web | ✅ Captured | ✅ Yes (all pass) | `modules/Commission-Management.md` |
 | 5 | POS Purchase (Inventory) | App/POS | ✅ Captured | ✅ Yes (verified) | `modules/POS-Purchase.md` |
 | 6 | E-Money Issuance (was "Virtual Money") | Web | ✅ Captured | ✅ Tested 27 Dec (money flow PASS; 9 UI/UX+functional bugs) | `modules/E-Money-Issuance.md` |
+| 7 | User Management (Roles, Admins, Distributor/Sub-Dist/SR, User Verification, Merchant) | Web (SR/Agent: App) | ✅ Captured | ✅ Tested 30 Dec (verifier logic + Merchant PASS; **BLOCKER: User Verification approve/reject 500**; 8 issues) | `modules/User-Management.md` |
 | — | Finance / Chart of Accounts | Web | — audit | ℹ️ Ledger out of balance by 6,496,000 IQD — root cause = manual DB wallet edits (test-data artifact, NOT a product bug); see E-Money-Issuance.md §9 | (audit only) |
 
 _Add a row here as each new module is stored._
