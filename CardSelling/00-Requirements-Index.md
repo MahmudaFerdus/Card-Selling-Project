@@ -80,7 +80,7 @@ Hierarchy (low → high):
 | 4 | Commission Management | Web | ✅ Captured | ✅ Yes (all pass) | `modules/Commission-Management.md` |
 | 5 | POS Purchase (Inventory) | App/POS | ✅ Captured | ✅ Yes (verified) | `modules/POS-Purchase.md` |
 | 6 | E-Money Issuance (was "Virtual Money") | Web | ✅ Captured | ✅ Tested 27 Dec (money flow PASS; 9 UI/UX+functional bugs) | `modules/E-Money-Issuance.md` |
-| 7 | User Management (Roles, Admins, Distributor/Sub-Dist/SR, User Verification, Merchant) | Web (SR/Agent: App) | ✅ Captured | ✅ Tested 30 Dec (verifier logic + Merchant PASS; **BLOCKER: User Verification approve/reject 500**; 8 issues) | `modules/User-Management.md` |
+| 7 | User Management (Roles, Admins, Distributor/Sub-Dist/SR, User Verification, Merchant) | Web (SR/Agent: App) | ✅ Captured | ✅ Tested 30 Dec (verifier logic + Merchant + **approval flow PASS**; 8 issues, 0 blockers; UM-01 = 500 only when a non-assigned admin approves) | `modules/User-Management.md` |
 | — | Finance / Chart of Accounts | Web | — audit | ℹ️ Ledger out of balance by 6,496,000 IQD — root cause = manual DB wallet edits (test-data artifact, NOT a product bug); see E-Money-Issuance.md §9 | (audit only) |
 
 _Add a row here as each new module is stored._

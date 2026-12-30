@@ -51,12 +51,12 @@ Create and manage system users and their hierarchy: Roles & permissions, Admin u
 - New distributor without verifier → created under creator hierarchy, pending verification.
 
 ## 7. Endpoints (observed)
-- `POST /api/v1/private/users/verify` — approve / reject a user verification. **(Currently returns HTTP 500 — see §8 / bug UM-01.)**
+- `POST /api/v1/private/users/verify` — approve / reject a user verification. Works for the assigned verifier; returns HTTP 500 for a non-assigned admin — see §8 / UM-01.
 - `POST /api/v1/private/temp-password/resend` — resend temporary password (returns 200).
 
 ## 8. Edge Cases & Known Behaviors (QA findings — 30 Dec 2026)
 Full bug report: **"CardSelling - User Management & Merchant Bug Report.xlsx"**. Summary:
-- **UM-01 (BLOCKER):** User Verification **approve AND reject both return HTTP 500** (`/users/verify`), generic support-reference toast. Blocks the whole onboarding chain → the approve→reset-password→login flow could NOT be verified end-to-end.
+- **UM-01 (Medium — re-tested & downgraded from Blocker):** The approval flow **WORKS** — a freshly created request approved by its **assigned verifier** succeeds end-to-end (verified 30 Dec: sub-dist created by Onboarding Admin mim+1050 with verifier Ferdus Distributor mim+1070, approved by that distributor → "User verification approved successfully", user left the queue). The 500 on `/users/verify` only occurs when an admin who is **not** the record's assigned verifier approves/rejects (seen with FA mim+1060 on orphaned records mim+1080/1090) — it should return a clean "not authorised" message instead of a server error.
 - **UM-02 (Medium):** Verifier & Update-Hierarchy "superior" dropdowns list OnBoarding Admins and are not visibly filtered by the required 'Can approve fund actions' / 'Can Verify user' permissions (needs dev/back-end confirmation).
 - **UM-03 (Medium):** Empty First/Last Name show "must be at least 2 characters" instead of "is required" (Distributor/Admin/Role forms).
 - **UM-04 (Medium):** Approve/Reject required "Remark" blocks submit **silently** (no validation message).
@@ -66,7 +66,7 @@ Full bug report: **"CardSelling - User Management & Merchant Bug Report.xlsx"**.
 - **UM-08 (Low):** Mobile validation grammar: "Phone number must be in 10 digits".
 - **Cross-module (known):** "Device Added" notification shows a raw ISO timestamp (also seen in E-Money Issuance).
 
-**Verifier logic — all PASS:** distributor (verifier optional, auto-under-hierarchy when none) · sub-dist by FA (verifier required) · sub-dist by distributor (no verifier) · SR by sub-dist (no verifier).
+**Verifier logic — all PASS:** distributor (verifier optional, auto-under-hierarchy when none) · sub-dist by FA/Onboarding Admin (verifier required; verifier list = **distributors**) · sub-dist by distributor (no verifier) · SR by sub-dist (no verifier). **Approval happy-path PASS** (see UM-01). Note: when a FA creates a distributor with **no verifier**, the record routes to its hierarchy's designated approver's queue (not the creator's own) — confirm exact routing with dev.
 
 **Merchant — PASS:** two User Types **System Merchant** / **General Merchant**. Subtype depends on type — System: Add Money / Fee / Cash Back / Reward / Top Up Partner; General: Cash Collection / Product. **System merchants are not eligible to log in; only General merchants can** — web evidence consistent (System merchants get auto `@cardselling.cash` emails with no inbox; General merchants get real emails). Actual login eligibility must be verified on the **merchant App** (out of web-panel scope).
 
@@ -75,4 +75,5 @@ Full bug report: **"CardSelling - User Management & Merchant Bug Report.xlsx"**.
 
 ## 10. Open Questions
 - Confirm back-end permission filtering for verifier/superior lists (UM-02).
-- Root cause of the `/users/verify` 500 (UM-01) — then re-test approve → reset-password email → login end-to-end.
+- Why `/users/verify` returns 500 (not a clean 403) when a non-assigned admin approves (UM-01); and whether records mim+1080/1090 are orphaned test data.
+- Exact routing of a no-verifier distributor created by a Finance Admin (whose queue it lands in).
